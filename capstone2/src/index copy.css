@@ -1,0 +1,4 @@
+/* Reset the Vite starter styles so Home.css controls the page layout. */
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+#root { width: 100%; min-height: 100vh; margin: 0; padding: 0; max-width: none; text-align: left; }
