@@ -1,0 +1,175 @@
+/* 1. Shared colors and basic page styles */
+:root {
+  --primary: #234cca;
+  --primary-hover: #173a9e;
+  --text: #162441;
+  --muted: #57657b;
+  --background: #f5f7fb;
+  --border: #dce3ef;
+  --soft-blue: #ecf1ff;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: var(--background);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.12; letter-spacing: -0.04em; }
+h2 { font-size: 1.6rem; line-height: 1.25; letter-spacing: -0.025em; }
+h3 { font-size: 1.125rem; line-height: 1.35; }
+.small { font-size: 0.875rem; }
+.muted { color: var(--muted); }
+.eyebrow { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--primary); }
+
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid #83a6ff;
+  outline-offset: 3px;
+}
+
+.skip-link { position: absolute; top: -80px; left: 20px; padding: 12px; background: white; z-index: 10; }
+.skip-link:focus { top: 10px; }
+.container { max-width: 1248px; padding: 36px 24px 60px; margin: auto; }
+.panel { padding: 24px; border: 1px solid var(--border); border-radius: 16px; background: white; min-width: 0; }
+.section { margin-top: 38px; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.section-note { margin-top: 14px; }
+
+/* 2. Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-align: center;
+}
+.button:hover { background: #f0f4fc; text-decoration: none; }
+.button.primary { background: var(--primary); border-color: var(--primary); color: white; }
+.button.primary:hover { background: var(--primary-hover); }
+.button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* 3. Header and footer */
+.preview-banner { padding: 8px 16px; background: #111f3c; color: #e4eafb; text-align: center; font-size: 0.8125rem; }
+.site-header { background: white; border-bottom: 1px solid var(--border); }
+.header-content { max-width: 1248px; min-height: 84px; padding: 18px 24px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 780; letter-spacing: -0.04em; color: var(--text); }
+.logo img { transform: rotate(-8deg); }
+.logo:hover { text-decoration: none; }
+.site-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.site-nav a:not(.button), .nav-button { padding: 10px 14px; border: 0; background: transparent; font-size: 0.875rem; font-weight: 600; color: var(--muted); border-radius: 8px; }
+.site-nav a.active { color: var(--primary); background: var(--soft-blue); }
+.nav-button:disabled { opacity: 0.55; cursor: not-allowed; }
+.site-footer { max-width: 1200px; padding: 24px 0; margin: auto; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.site-footer p { margin-top: 8px; }
+.footer-note { color: var(--muted); font-size: 0.875rem; }
+
+/* 4. Homepage hero */
+.hero { display: grid; grid-template-columns: 1.08fr 0.92fr; background: #eaf0ff; border-radius: 22px; overflow: hidden; min-height: 340px; }
+.hero-copy { padding: 42px; display: grid; align-content: center; gap: 20px; }
+.hero-copy > p { max-width: 490px; }
+.hero-benefits { display: flex; flex-wrap: wrap; gap: 18px; }
+.hero-benefits span span { margin-right: 6px; }
+.hero-art { position: relative; min-height: 290px; background: linear-gradient(135deg, #dce8ff, #b7cef5); }
+.hero-art > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.art-label { position: absolute; left: 24px; bottom: 24px; padding: 10px 14px; border: 1px solid #ffffffa0; border-radius: 10px; background: #ffffffd9; font-size: 0.875rem; }
+
+/* 5. Flight search form */
+.search-card { position: relative; margin: -22px 28px 0; box-shadow: 0 12px 35px #182d5410; }
+.search-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.search-heading h2 { font-size: 0.875rem; letter-spacing: normal; }
+.search-fields { display: grid; grid-template-columns: 1fr 1fr 1fr 0.7fr auto; align-items: end; gap: 14px; }
+.field { display: grid; gap: 7px; min-width: 0; font-size: 0.875rem; font-weight: 600; }
+.field input, .field select { width: 100%; min-width: 0; min-height: 46px; padding: 11px 12px; border: 1px solid #cbd5e5; border-radius: 8px; background-color: white; color: var(--text); font-weight: 400; }
+.field select {
+  appearance: none;
+  padding-right: 30px;
+  background-image: linear-gradient(45deg, transparent 50%, #59677b 50%), linear-gradient(135deg, #59677b 50%, transparent 50%);
+  background-position: calc(100% - 18px) 20px, calc(100% - 13px) 20px;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.search-hint { margin-top: 14px; }
+.form-error { color: #b33440; margin-top: 12px; font-size: 0.875rem; }
+.result-count { margin-bottom: 16px; }
+.flight-list { display: grid; gap: 20px; }
+.empty-state { display: grid; justify-items: center; gap: 16px; padding: 40px 24px; text-align: center; }
+
+/* 6. Destination cards */
+.destination-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.destination-card { padding: 0; overflow: hidden; }
+.destination-card > img { width: 100%; height: 145px; object-fit: cover; display: block; }
+.destination-body { padding: 20px; display: grid; gap: 9px; }
+.destination-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+/* 7. Flight cards and selected-flight preview */
+.popular-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.flight-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; }
+.flight-main { display: grid; gap: 18px; min-width: 0; }
+.flight-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.flight-heading h3 { font-size: 0.875rem; }
+.badge { padding: 5px 10px; border-radius: 6px; font-size: 0.8125rem; font-weight: 650; }
+.badge.available { background: #e8f6ee; color: #137449; }
+.badge.sold-out { background: #fff0f1; color: #b33440; }
+.flight-route { display: flex; align-items: center; gap: 22px; }
+.flight-time { font-size: 1.5rem; font-weight: 750; letter-spacing: -0.03em; }
+.flight-line { width: 90px; flex-shrink: 0; text-align: center; color: var(--muted); font-size: 0.8125rem; }
+.flight-line hr { border: 0; border-top: 1px solid #b7c4da; margin: 5px 0; }
+.flight-meta { display: flex; flex-wrap: wrap; gap: 16px; }
+.flight-price { display: grid; gap: 12px; min-width: 135px; padding-left: 24px; border-left: 1px solid var(--border); text-align: right; }
+.flight-price strong { font-size: 1.45rem; }
+.detail-preview { display: grid; gap: 18px; border-top: 4px solid var(--primary); }
+.detail-preview .section-heading { margin-bottom: 0; }
+.detail-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+
+/* 8. Responsive rules: the same design adapts to smaller screens. */
+@media (max-width: 1100px) {
+  .search-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .search-fields > .button { grid-column: span 2; }
+  .popular-grid .flight-card { grid-template-columns: minmax(0, 1fr); }
+  .popular-grid .flight-price { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 16px 0 0; border-left: 0; border-top: 1px solid var(--border); text-align: left; }
+  .header-content { flex-wrap: wrap; }
+}
+
+@media (max-width: 800px) {
+  .container { padding-top: 24px; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-copy { padding: 30px; }
+  .hero-art { display: none; }
+  .search-card { margin: 18px 0 0; }
+  .destination-grid, .popular-grid { grid-template-columns: 1fr; }
+  .site-nav { width: 100%; gap: 6px; }
+  .site-footer { margin: 0 24px; }
+  .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 22px 16px 40px; }
+  .panel { padding: 18px; }
+  .hero-copy { padding: 26px; }
+  .header-content { padding: 18px 16px; }
+  .site-nav { gap: 4px; }
+  .site-nav a:not(.button), .nav-button { padding: 10px 8px; }
+  .site-nav .button { padding: 10px 12px; }
+  .search-fields { grid-template-columns: 1fr; }
+  .search-fields > .button { grid-column: auto; }
+  .flight-card { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .flight-route { gap: 12px; }
+  .flight-line { width: 65px; }
+  .flight-time { font-size: 1.35rem; }
+  .flight-price { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 16px 0 0; border-left: 0; border-top: 1px solid var(--border); text-align: left; }
+  .destination-card { padding: 0; }
+  .detail-grid { grid-template-columns: 1fr; }
+}
