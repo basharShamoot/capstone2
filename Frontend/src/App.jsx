@@ -16,6 +16,8 @@ import ForYou from './pages/ForYou';
 import Access from './pages/Access';
 import Account from './pages/Account';
 import { ForgotPassword, ResetPassword } from './pages/PasswordHelp';
+import Admin from './admin/Admin';
+import { AdminSignIn } from './admin/AdminPages';
 import './customer.css';
 
 function go(path) {
@@ -26,6 +28,7 @@ export default function App() {
   const [data, setData] = useState(loadDemo);
   const [hash, setHash] = useState(window.location.hash);
   const [storageError, setStorageError] = useState(false);
+  const [adminDemo, setAdminDemo] = useState(() => sessionStorage.getItem('smartflight.admin.signed-in') === 'yes');
 
   // Hash links work on static hosting and support the browser's Back button.
   useEffect(() => {
@@ -50,6 +53,11 @@ export default function App() {
   const draftFlight = flights.find(f => f.id === draft?.flightId);
   const interestKey = user ? user.id : 'guest';
   const interests = data.interests[interestKey] || {};
+
+  if (page === 'admin') return adminDemo ? <Admin customerData={data}
+    onCancelBooking={bookingId => update({ bookings: data.bookings.map(booking => booking.id === bookingId ? { ...booking, status: 'Cancelled' } : booking) })}
+    onSignOut={() => { sessionStorage.removeItem('smartflight.admin.signed-in'); setAdminDemo(false); }} />
+    : <AdminSignIn onEnter={() => { sessionStorage.setItem('smartflight.admin.signed-in', 'yes'); setAdminDemo(true); }} />;
 
   function update(changes) {
     setData(previous => ({ ...previous, ...changes }));
@@ -94,9 +102,9 @@ export default function App() {
   }
 
   function screen() {
-    if (page === 'home') return <Home onSearch={search} flights={flights} />;
+    if (page === 'home') return <Home onSearch={search} flights={flights} search={data.search} interests={interests} bookings={myBookings} />;
     if (page === 'results') return <SearchResults key={JSON.stringify(data.search)} search={data.search} flights={flights} onSearch={search} />;
-    if (page === 'for-you') return <ForYou flights={flights} interests={interests} bookings={myBookings} />;
+    if (page === 'for-you') return <ForYou flights={flights} interests={interests} bookings={myBookings} user={user} />;
     if (page === 'flight') {
       const flight = flights.find(f => f.id === id);
       const count = Number(params.get('passengers'));
@@ -109,14 +117,14 @@ export default function App() {
     if (page === 'forgot-password') return <ForgotPassword accounts={data.accounts} onRequest={reset => update({ reset })} next={next} />;
     if (page === 'reset-password') return <ResetPassword reset={data.reset} token={params.get('token')} next={next}
       onReset={(reset, credentials) => {
-        if (reset.expires <= Date.now()) throw new Error('Expired link');
+        if (!data.reset || data.reset.token !== reset.token || data.reset.owner !== reset.owner || reset.expires <= Date.now()) throw new Error('Invalid reset link');
         update({ accounts: data.accounts.map(a => a.id === reset.owner ? { ...a, ...credentials } : a), reset: null, userId: null });
         go('login?updated=1&next=' + encodeURIComponent(next));
       }} />;
     if (page === 'login' || page === 'register') {
       if (user) return <Notice title={'Signed in as ' + user.name} href="#/account" action="My account">Manage your profile and bookings.</Notice>;
-      return <>{params.get('updated') && <p className="info auth" role="status">Password updated. Sign in with your new password.</p>}
-        <Access register={page === 'register'} accounts={data.accounts} next={next} onAccess={account => signIn(account, next)} /></>;
+      return <Access register={page === 'register'} accounts={data.accounts} next={next}
+        passwordUpdated={params.get('updated') === '1'} onAccess={account => signIn(account, next)} />;
     }
     if (['account', 'passengers', 'review', 'bookings', 'booking', 'confirmation'].includes(page) && !user) {
       return <Notice title="Sign in to continue" href={'#/login?next=' + encodeURIComponent(path.slice(1))} action="Sign in">
@@ -124,7 +132,7 @@ export default function App() {
     }
     if (page === 'account') return <Account user={user} accounts={data.accounts}
       onSave={account => update({ accounts: data.accounts.map(a => a.id === user.id ? account : a) })} />;
-    if (page === 'bookings') return <MyBookings flights={flights} bookings={myBookings} />;
+    if (page === 'bookings') return <MyBookings flights={flights} bookings={myBookings} user={user} />;
     if (page === 'booking' || page === 'confirmation') {
       const booking = myBookings.find(b => b.id === id);
       if (!booking) return <Notice title="Booking unavailable" href="#/bookings" action="My bookings">Choose a reservation from your account.</Notice>;
@@ -137,7 +145,7 @@ export default function App() {
       if (!draftFlight || draft.owner !== user.id || draft.people.length > draftFlight.seats) {
         return <Notice title="Choose a flight first" href="#/results" action="See flights">Select an available flight for your group to start a booking.</Notice>;
       }
-      if (page === 'passengers') return <PassengerDetails draft={draft} flight={draftFlight} user={user}
+      if (page === 'passengers') return <PassengerDetails draft={draft} flight={draftFlight} user={user} onDraftChange={details => update({ draft: details })}
         onReview={details => { update({ draft: details }); go('review'); }} />;
       if (!draft.reviewed) return <Notice title="Add your passengers" href="#/passengers" action="Enter details">Complete the passenger form to review your booking.</Notice>;
       return <ReviewBooking draft={draft} flight={draftFlight} onConfirm={confirmBooking} />;

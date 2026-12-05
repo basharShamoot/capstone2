@@ -1,17 +1,16 @@
 import React from 'react';
+
 export default function Footer() {
   return (
     <footer className="site-footer">
-      <div>
-        <a className="logo" href="#/home">
-          <img src="/images/logo.svg" alt="" width="34" height="34" />
-          SmartFlight
-        </a>
-        <p className="small muted">A smarter way to find your next flight.</p>
-      </div>
-      <div className="footer-note">
-        <p>SmartFlight · Capstone project</p>
-        <p className="small">Demo flights · Prices in Jordanian dinars</p>
+      <div className="footer-content">
+        <div>
+          <a className="logo" href="#/home"><img src="/images/logo.svg" alt="" width="36" height="36" />SmartFlight</a>
+          <p className="small muted">Flights, thoughtfully connected.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <a href="#/home">Explore</a><a href="#/bookings">My bookings</a><a href="#/account">My account</a>
+        </nav>
       </div>
     </footer>
   );

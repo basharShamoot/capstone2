@@ -1,40 +1,35 @@
 import React from 'react';
 import Hero from './components/Hero';
 import SearchForm from './components/SearchForm';
-import FlightCard from './components/FlightCard';
 import DestinationCard from './components/DestinationCard';
+import RecommendedFlights from './components/RecommendedFlights';
 import { destinations } from './data/flights';
+import { getRecommendations } from './data/recommendations';
 
-export default function Home({ onSearch, flights }) {
+export default function Home({ onSearch, flights, search, interests, bookings }) {
+  const suggestions = getRecommendations(flights, interests, bookings);
+  const personalized = Object.keys(interests).length > 0 || bookings.some(booking => booking.status === 'Confirmed');
+
   function exploreDestination(destination) {
     onSearch({ from: 'AMM', to: destination.code, date: destination.date, passengers: 1 });
   }
 
   return (
-    <>
+    <div className="home-page">
       <Hero />
-      <SearchForm onSearch={onSearch} />
-
-      <section className="section" aria-labelledby="destinations-title">
+      <SearchForm initialValues={search} onSearch={onSearch} />
+      <section id="destinations" className="destinations-section" aria-labelledby="destinations-title">
         <div className="section-heading">
-          <div><p className="eyebrow">Discover</p><h2 id="destinations-title">A little inspiration for your next trip</h2></div>
+          <h2 id="destinations-title">Find your next destination</h2>
+          <a className="text-link" href="#/results">Explore available flights</a>
         </div>
         <div className="destination-grid">
-          {destinations.map((destination) => (
+          {destinations.map(destination => (
             <DestinationCard key={destination.code} destination={destination} onExplore={exploreDestination} />
           ))}
         </div>
       </section>
-
-      <section id="popular" className="section" aria-labelledby="popular-title">
-        <div className="section-heading">
-          <div><p className="eyebrow">A place to start</p><h2 id="popular-title">Popular flights from Amman</h2></div>
-        </div>
-        <div className="popular-grid">
-          {flights.slice(0, 2).map((flight) => <FlightCard key={flight.id} flight={flight} />)}
-        </div>
-        <a className="section-link" href="#/for-you">See flights for you →</a>
-      </section>
-    </>
+      <RecommendedFlights suggestions={suggestions.slice(0, 2)} personalized={personalized} />
+    </div>
   );
 }

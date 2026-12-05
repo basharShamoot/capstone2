@@ -1,0 +1,71 @@
+/* Page-specific styles keep the shared booking components reusable. */
+.flight-details-page { display: grid; gap: 28px; }
+.flight-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: .875rem; color: var(--muted); }
+.flight-breadcrumb a { font-weight: 600; }
+.flight-detail-hero { display: grid; grid-template-columns: 1.25fr 1fr; border-radius: 16px; overflow: hidden; background: #153d4b; }
+.flight-detail-intro { display: grid; align-content: center; gap: 14px; padding: 36px; color: white; }
+.flight-detail-intro h1 { font-size: clamp(2rem, 3.6vw, 2.8rem); }
+.flight-detail-intro > p { color: #e7f4f4; }
+.detail-eyebrow { font-size: .875rem; font-weight: 600; }
+.flight-detail-hero > img { width: 100%; height: 100%; max-height: 270px; object-fit: cover; }
+.detail-hero-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.detail-hero-tags > span { padding: 5px 10px; border: 1px solid #ffffff40; border-radius: 6px; color: #edf9fa; font-size: .875rem; }
+.flight-details-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); gap: 28px; align-items: start; }
+.flight-details-content { display: grid; gap: 24px; min-width: 0; }
+.flight-itinerary { padding: 28px; display: grid; gap: 22px; }
+.detail-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.detail-section-heading h2 { margin-top: 4px; font-size: 1.5rem; }
+.detail-airline-row { display: flex; align-items: center; gap: 10px; }
+.journey-route { display: grid; grid-template-columns: minmax(0, 1fr) minmax(90px, 1fr) minmax(0, 1fr); gap: 16px; align-items: center; padding: 8px 0; }
+.journey-airport { display: grid; gap: 5px; }
+.journey-time { font-size: 2.15rem; line-height: 1.15; letter-spacing: -.03em; }
+.journey-arrival { text-align: right; }
+.journey-airport p { font-size: .9375rem; }
+.journey-connection { display: grid; gap: 8px; color: var(--muted); font-size: .875rem; text-align: center; }
+.journey-track { position: relative; display: flex; justify-content: center; align-items: center; height: 24px; }
+.journey-track::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; border-top: 1px solid #91abb1; }
+.journey-track .icon { position: relative; color: var(--primary); background: white; padding: 3px; width: 28px; height: 28px; }
+.local-time-note { display: flex; gap: 8px; align-items: flex-start; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+.local-time-note .icon { width: 18px; height: 18px; margin-top: 2px; color: var(--primary); }
+.flight-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; }
+.flight-facts dt { font-size: .875rem; color: var(--muted); }
+.flight-facts dd { margin: 4px 0 0; font-weight: 600; }
+.booking-next { display: grid; gap: 14px; padding: 28px; }
+.booking-next h2 { font-size: 1.3rem; }
+.detail-demo-note { border-radius: 8px; background: #f0f7f6; padding: 16px; display: grid; gap: 5px; }
+.detail-demo-note > strong { font-size: .9375rem; }
+.flight-booking-form { position: sticky; top: 24px; min-width: 0; }
+.flight-booking-form .fare { padding: 26px; gap: 20px; border-top-width: 3px; }
+.flight-booking-form .fare h2 { font-size: 1.4rem; }
+.flight-booking-form .total { font-size: 1.2rem; }
+.flight-booking-form .total > strong:last-child { color: var(--primary); }
+.flight-booking-form .field select { min-height: 50px; }
+.passenger-availability { background: #eaf6ef; color: #186440; padding: 12px 14px; border-radius: 8px; font-size: .875rem; }
+.passenger-availability.unavailable { color: #9c293a; background: #fff0f2; }
+
+@media (max-width: 1000px) {
+  .flight-details-layout { grid-template-columns: minmax(0, 1.5fr) minmax(275px, 1fr); gap: 20px; }
+  .flight-itinerary, .booking-next { padding: 22px; }
+  .flight-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .journey-route { grid-template-columns: minmax(0, 1fr) 85px minmax(0, 1fr); gap: 10px; }
+  .journey-time { font-size: 1.8rem; }
+}
+@media (max-width: 760px) {
+  .flight-detail-hero { grid-template-columns: minmax(0, 1fr); }
+  .flight-detail-intro { padding: 28px; }
+  .flight-detail-hero > img { max-height: 160px; }
+  .flight-details-layout { grid-template-columns: minmax(0, 1fr); }
+  .flight-booking-form { position: static; }
+  .flight-details-content { gap: 20px; }
+}
+@media (max-width: 520px) {
+  .flight-details-page { gap: 20px; }
+  .flight-breadcrumb { gap: 8px; }
+  .flight-detail-intro { padding: 26px 22px; }
+  .flight-detail-intro h1 { font-size: 2rem; }
+  .flight-itinerary, .booking-next, .flight-booking-form .fare { padding: 20px; }
+  .journey-route { grid-template-columns: minmax(0, 1fr) 70px minmax(0, 1fr); gap: 8px; }
+  .journey-airport p { font-size: .875rem; }
+  .journey-time { font-size: 1.7rem; }
+  .flight-facts { gap: 18px; }
+}

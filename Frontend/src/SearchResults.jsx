@@ -1,124 +1,131 @@
 import React, { useState } from 'react';
 import SearchForm from './components/SearchForm';
 import FlightCard from './components/FlightCard';
+import FlightFilters from './components/FlightFilters';
+import { destinations } from './data/flights';
+import { dateLabel } from './data/demo';
 import './SearchResults.css';
 
+const airportNames = { AMM: 'Amman', IST: 'Istanbul', CAI: 'Cairo', DXB: 'Dubai' };
+
 export default function SearchResults({ search, onSearch, flights }) {
-  const [maxPrice, setMaxPrice] = useState(500);
-  const [availableOnly, setAvailableOnly] = useState(true);
+  const matchingFlights = flights.filter(flight =>
+    flight.fromCode === search.from && flight.toCode === search.to && flight.date === search.date);
+  const priceLimit = Math.max(500, ...matchingFlights.map(flight => Math.ceil(flight.price / 50) * 50));
+  const defaultFilters = { maxPrice: priceLimit, airline: '', departure: 'any', availableOnly: true };
+  const [filters, setFilters] = useState(defaultFilters);
   const [sortBy, setSortBy] = useState('price');
+  const [filtersExpanded, setFiltersExpanded] = useState(false);
 
-  const airportNames = {
-    AMM: 'Amman',
-    IST: 'Istanbul',
-    CAI: 'Cairo',
-    DXB: 'Dubai',
-  };
+  const airlines = [...new Set(matchingFlights.map(flight => flight.airline))].sort();
+  const destination = destinations.find(item => item.code === search.to);
+  const passengerLabel = search.passengers + ' passenger' + (search.passengers > 1 ? 's' : '');
 
-  const displayDate = new Date(search.date + 'T12:00:00').toLocaleDateString('en-GB', {
-    day: 'numeric', month: 'short', year: 'numeric',
-  });
+  function changeFilter(name, value) {
+    setFilters(previous => ({ ...previous, [name]: value }));
+  }
 
-  // filter() makes a new list. The original sample flights stay unchanged.
-  const results = flights.filter((flight) => {
-    const sameRoute = flight.fromCode === search.from && flight.toCode === search.to;
-    const sameDate = flight.date === search.date;
-    const withinBudget = flight.price <= maxPrice;
-    const enoughSeats = !availableOnly || flight.seats >= search.passengers;
-    return sameRoute && sameDate && withinBudget && enoughSeats;
-  });
-
-  // Sort this filtered list by fare or by departure time.
-  results.sort((first, second) => {
+  // Filtering and sorting derive a list from the current search and selected controls.
+  // They never change the original flight data.
+  const results = matchingFlights.filter(flight => {
+    const hour = Number(flight.departure.split(':')[0]);
+    const period = hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening';
+    return flight.price <= filters.maxPrice
+      && (!filters.airline || flight.airline === filters.airline)
+      && (filters.departure === 'any' || period === filters.departure)
+      && (!filters.availableOnly || flight.seats >= search.passengers);
+  }).sort((first, second) => {
     if (sortBy === 'time') return first.departure.localeCompare(second.departure);
+    if (sortBy === 'price-desc') return second.price - first.price;
     return first.price - second.price;
   });
 
+  const availableFares = results.filter(flight => flight.seats >= search.passengers);
+  const lowestFare = availableFares.length ? Math.min(...availableFares.map(flight => flight.price)) : null;
+  const activeCount = Number(filters.maxPrice < priceLimit) + Number(Boolean(filters.airline))
+    + Number(filters.departure !== 'any') + Number(!filters.availableOnly);
+
   function resetFilters() {
-    setMaxPrice(500);
-    setAvailableOnly(true);
-    setSortBy('price');
+    setFilters(defaultFilters);
+  }
+
+  function adjustSearch() {
+    const field = document.querySelector('#search select');
+    field?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    field?.focus({ preventScroll: true });
   }
 
   return (
-    <div id="results" className="results-page">
-      <div className="results-page-heading">
-        <div>
-          <p className="eyebrow">Explore your options</p>
-          <h1>Find your next flight</h1>
-          <p className="muted">Compare available flights and choose what works for you.</p>
+    <div className="results-page">
+      <a className="results-home-link" href="#/home">Home</a>
+      <header className="results-banner">
+        {destination && <img src={destination.image} alt="" />}
+        <div className="results-banner-copy">
+          <p className="results-eyebrow">Your next journey</p>
+          <h1>{airportNames[search.from]} to {airportNames[search.to]}</h1>
+          <p>{dateLabel(search.date)} · {passengerLabel} · One-way · Economy</p>
         </div>
-        <a className="button" href="#/home">Back to home</a>
-      </div>
-
+      </header>
       <div className="results-search">
-        <SearchForm onSearch={onSearch} initialValues={search} />
+        <SearchForm key={JSON.stringify(search)} onSearch={onSearch} initialValues={search} />
       </div>
 
       <div className="results-layout">
-        <aside className="panel results-filters" aria-label="Flight filters">
-          <h2>Filter results</h2>
-          <label className="field">
-            Price per person
-            <span className="filter-value">Up to JOD {maxPrice}</span>
-            <input
-              type="range" min="100" max="500" step="5"
-              value={maxPrice}
-              onChange={(event) => { setMaxPrice(Number(event.target.value)); }}
-              aria-label="Maximum price per person" aria-valuetext={`JOD ${maxPrice}`}
-            />
-          </label>
-          <label className="availability-check">
-            <input
-              type="checkbox" checked={availableOnly}
-              onChange={(event) => { setAvailableOnly(event.target.checked); }}
-            />
-            Enough seats for my group
-          </label>
-          <p className="small muted">All sample flights are direct and economy class.</p>
-          <button className="button" type="button" onClick={resetFilters}>Reset filters</button>
-        </aside>
+        <FlightFilters airlines={airlines} priceLimit={priceLimit} filters={filters}
+          onChange={changeFilter} onReset={resetFilters} activeCount={activeCount}
+          expanded={filtersExpanded} onToggle={() => setFiltersExpanded(!filtersExpanded)} />
 
-        <section className="results-content" aria-labelledby="route-title">
+        <section className="results-content" aria-labelledby="results-title">
           <div className="results-toolbar">
-            <div>
-              <h2 id="route-title">{airportNames[search.from]} to {airportNames[search.to]}</h2>
-              <p className="small muted">
-                {displayDate} · {search.passengers} passenger{search.passengers > 1 ? 's' : ''} · Economy
+            <div><h2 id="results-title">Choose your flight</h2>
+              <p className="small muted" role="status" aria-live="polite">
+                {results.length} of {matchingFlights.length} flights shown · {passengerLabel}
               </p>
             </div>
-            <label className="field results-sort">
-              Sort by
-              <select value={sortBy} onChange={(event) => setSortBy(event.target.value)}>
+            <label className="field results-sort">Sort by
+              <select value={sortBy} onChange={event => setSortBy(event.target.value)}>
                 <option value="price">Lowest price</option>
-                <option value="time">Departure time</option>
+                <option value="price-desc">Highest price</option>
+                <option value="time">Earliest departure</option>
               </select>
             </label>
           </div>
 
-          <p className="small muted" role="status">
-            {results.length} flight{results.length !== 1 ? 's' : ''} found
-          </p>
+          {lowestFare !== null && <div className="lowest-fare">
+            <div><strong>Available fares from JOD {lowestFare}</strong>
+              <p className="small muted">Per person · JOD {lowestFare * search.passengers} for {passengerLabel}</p></div>
+            <span className="small muted">{dateLabel(search.date)}</span>
+          </div>}
 
-          {results.length > 0 ? (
-            <div className="flight-list">
-              {results.map((flight) => (
-                <FlightCard key={flight.id} flight={flight} passengers={search.passengers} />
-              ))}
+          {activeCount > 0 && <div className="active-filters" aria-label="Active filters">
+            {filters.maxPrice < priceLimit && <button className="filter-chip" onClick={() => changeFilter('maxPrice', priceLimit)}
+              aria-label="Remove maximum fare filter">Up to JOD {filters.maxPrice}<span aria-hidden="true">×</span></button>}
+            {filters.airline && <button className="filter-chip" onClick={() => changeFilter('airline', '')}
+              aria-label="Remove airline filter">{filters.airline}<span aria-hidden="true">×</span></button>}
+            {filters.departure !== 'any' && <button className="filter-chip" onClick={() => changeFilter('departure', 'any')}
+              aria-label="Remove departure filter">{filters.departure === 'morning' ? 'Before noon' : filters.departure === 'afternoon' ? 'Afternoon' : 'Evening'}<span aria-hidden="true">×</span></button>}
+            {!filters.availableOnly && <button className="filter-chip" onClick={() => changeFilter('availableOnly', true)}
+              aria-label="Hide unavailable flights">Including unavailable flights<span aria-hidden="true">×</span></button>}
+            <button className="text-button" onClick={resetFilters}>Clear all</button>
+          </div>}
+
+          {results.length ? (
+            <div className="flight-list results-flight-list">
+              {results.map(flight => <FlightCard key={flight.id} flight={flight} passengers={search.passengers} showTotal />)}
             </div>
           ) : (
-            <div className="panel empty-state">
-              <h3>No flights match your search</h3>
-              <p className="muted">Try another date, destination, or higher price limit.</p>
-              <button className="button primary" onClick={() => document.querySelector("#search select").focus()}>Adjust search</button>
-              <button className="button" type="button" onClick={resetFilters}>Reset filters</button>
+            <div className="panel empty-state results-empty">
+              <h3>{matchingFlights.length ? 'No flights match these filters' : 'No flights on this route and date'}</h3>
+              <p className="muted">{matchingFlights.length
+                ? 'Adjust your filters or search again to see more options.'
+                : 'Choose another destination or departure date to explore available flights.'}</p>
+              <div className="actions">
+                {matchingFlights.length > 0 && <button className="button" onClick={resetFilters}>Reset filters</button>}
+                <button className="button primary" onClick={adjustSearch}>Adjust search</button>
+              </div>
             </div>
           )}
-
-          <p className="small muted">
-            Fares are shown per passenger in JOD. These are sample flights, not live airline inventory.
-          </p>
-
+          <p className="small muted results-note">Sample flight inventory · Prices in JOD per person. Group totals use the selected passenger count.</p>
         </section>
       </div>
     </div>
