@@ -3,12 +3,11 @@ import SearchForm from './components/SearchForm';
 import FlightCard from './components/FlightCard';
 import FlightFilters from './components/FlightFilters';
 import { destinations } from './data/flights';
-import { dateLabel } from './data/demo';
+import { dateLabel, fareTotal } from './data/demo';
 import './SearchResults.css';
 
-const airportNames = { AMM: 'Amman', IST: 'Istanbul', CAI: 'Cairo', DXB: 'Dubai' };
-
-export default function SearchResults({ search, onSearch, flights }) {
+export default function SearchResults({ airports, search, onSearch, flights }) {
+  const airportNames = Object.fromEntries(airports.map(a => [a.code, a.city]));
   const matchingFlights = flights.filter(flight =>
     flight.fromCode === search.from && flight.toCode === search.to && flight.date === search.date);
   const priceLimit = Math.max(500, ...matchingFlights.map(flight => Math.ceil(flight.price / 50) * 50));
@@ -67,7 +66,7 @@ export default function SearchResults({ search, onSearch, flights }) {
         </div>
       </header>
       <div className="results-search">
-        <SearchForm key={JSON.stringify(search)} onSearch={onSearch} initialValues={search} />
+        <SearchForm airports={airports} flights={flights} key={JSON.stringify(search)} onSearch={onSearch} initialValues={search} />
       </div>
 
       <div className="results-layout">
@@ -93,7 +92,7 @@ export default function SearchResults({ search, onSearch, flights }) {
 
           {lowestFare !== null && <div className="lowest-fare">
             <div><strong>Available fares from JOD {lowestFare}</strong>
-              <p className="small muted">Per person · JOD {lowestFare * search.passengers} for {passengerLabel}</p></div>
+              <p className="small muted">Per person · JOD {fareTotal(lowestFare, search.passengers)} for {passengerLabel}</p></div>
             <span className="small muted">{dateLabel(search.date)}</span>
           </div>}
 

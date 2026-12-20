@@ -51,7 +51,7 @@ export default function PassengerDetails({ draft, flight, user, onDraftChange, o
           <p className="small muted">Use sample contact information for this demo reservation.</p>
           <div className="fields">
             <label className="field">Email address<input name="email" type="email" required defaultValue={draft.email || user.email} /></label>
-            <label className="field">Phone number<input name="phone" type="tel" required
+            <label className="field">Phone number<input name="phone" type="tel" maxLength={20} required
               pattern="\+?[0-9](?: *[0-9]){6,14}" title="Enter 7–15 digits, with optional spaces and a leading plus."
               defaultValue={draft.phone || user.phone} placeholder="+962 790000000" /></label>
           </div>

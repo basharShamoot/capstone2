@@ -1,5 +1,5 @@
 import React from 'react';
-import { dateLabel } from '../data/demo';
+import { dateLabel, fareTotal } from '../data/demo';
 
 export function Steps({ current }) {
   return <ol className="steps" aria-label="Booking progress">
@@ -18,9 +18,9 @@ export function Fare({ flight, count, price = flight.price, children, heading = 
     <h2>{heading}</h2>
     <div><strong>{flight.fromCode} → {flight.toCode}</strong>
       <p className="small muted">{dateLabel(flight.date)} · {flight.id} · Economy</p></div>
-    <div className="line-item"><span>{count} × JOD {price}</span><span>JOD {count * price}</span></div>
+    <div className="line-item"><span>{count} × JOD {price}</span><span>JOD {fareTotal(price, count)}</span></div>
     <div className="line-item total" role="status" aria-live="polite" aria-atomic="true">
-      <strong>Total fare</strong><strong>JOD {count * price}</strong>
+      <strong>Total fare</strong><strong>JOD {fareTotal(price, count)}</strong>
     </div>
     {children}
   </aside>;
@@ -35,9 +35,9 @@ export function TripOverview({ flight }) {
     <div className="overview-route">
       <div><span className="small muted">{flight.from} · {flight.fromCode}</span><strong>{flight.departure}</strong></div>
       <div className="overview-duration"><span>{flight.duration}</span><hr /><span>Direct</span></div>
-      <div><span className="small muted">{flight.to} · {flight.toCode}</span><strong>{flight.arrival}</strong></div>
+      <div><span className="small muted">{flight.to} · {flight.toCode}</span><strong>{flight.arrival}{flight.arrivalDate && flight.arrivalDate !== flight.date && <small> · {dateLabel(flight.arrivalDate)}</small>}</strong></div>
     </div>
-    <p className="small muted">All times are local to each airport.</p>
+    <p className="small muted">Demo times use your device time zone.</p>
   </section>;
 }
 

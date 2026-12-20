@@ -15,7 +15,7 @@ export default function ForYou({ flights, interests, bookings, user }) {
         <p>{personalized ? 'Each card explains the destination interest behind the suggestion.' : 'Search or book a flight to help shape your suggestions.'}</p></div>
       <a className="button" href="#/home">Explore flights</a>
     </div>
-    <p className="small muted recommendation-method">Demo suggestions use your searches and confirmed bookings, with fares used to order equally matched flights.</p>
+    <p className="small muted recommendation-method">Demo suggestions use your searches, flight views and confirmed bookings, with fares used to order equally matched flights.</p>
     <p className="small muted" role="status">{suggestions.length} available flight suggestions</p>
     <div className="for-you-grid">
       {suggestions.map(({ flight, reason }) => <FlightCard key={flight.id} flight={flight} reason={reason} />)}

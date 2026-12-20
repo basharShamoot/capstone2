@@ -1,0 +1,97 @@
+:root { --primary:#007579; --primary-hover:#005c61; --text:#0a233b; --background:#f6f9fa; }
+.panel { box-shadow:0 5px 18px #10283f06; }
+.button, .admin-link, .date-options button { transition:background-color .15s, color .15s; }
+.date-options, .pager { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.date-options button { padding:6px 11px; font-size:.82rem; border:1px solid var(--border); border-radius:7px; background:white; color:var(--text); }
+.date-options button:hover, .date-options button[aria-pressed=true] { background:var(--soft-blue); color:var(--primary-hover); border-color:var(--primary); }
+.pager { justify-content:center; gap:18px; }
+.pager button:disabled { opacity:.5; cursor:default; }
+.toast { position:fixed; z-index:30; bottom:20px; left:50%; transform:translateX(-50%); width:max-content; max-width:92vw; padding:13px 18px; background:#0b3445; color:white; border-radius:12px; box-shadow:0 10px 32px #10283f33; display:flex; gap:18px; align-items:center; }
+.toast button { background:none; border:none; font-size:1.45rem; color:white; }
+.loading div { height:120px; margin:24px auto; border-radius:16px; background:linear-gradient(100deg,#e0edec,#fff,#e0edec); background-size:200% 100%; animation:load 1.3s linear infinite; }
+@keyframes load { to { background-position:-200% 0; } }
+@media(prefers-reduced-motion:reduce){ .loading div {animation:none} }
+.admin-status.pending, .badge.pending { background:#fff1d9; color:#814700; }
+.admin-link.remove { color:#a02c40; }
+.ticket, .admin-intro { background:linear-gradient(95deg,#06253df7,#064057bd 60%,#072c4040),url('/images/destinations/hero.jpg') center 58%/cover; color:white; border-radius:16px; }
+.ticket { display:flex; align-items:stretch; justify-content:space-between; margin:24px 0 16px; }
+.ticket > div, .admin-intro { padding:clamp(22px,3vw,42px); }
+.admin-intro p { color:#e2f4f6; }
+.admin-intro h2 { font-size:clamp(1.65rem,3vw,2.35rem); }
+.ticket-label { font-size:.8rem; letter-spacing:.12em; font-weight:700; color:#b7f8ee; }
+.ticket.pending .ticket-label { color:#ffdda1; }
+.ticket.cancelled .ticket-label { color:#ffc6cb; }
+.ticket h1 { margin:14px 0 10px; font-size:clamp(1.8rem,4vw,2.8rem); }
+.stub { display:grid; align-content:center; gap:6px; border-left:2px dashed #fff9; background:#032b42ab; border-radius:0 16px 16px 0; font-size:.86rem; }
+.stub strong { font-size:1.55rem; letter-spacing:.045em; }
+.receipt-names { text-align:center; overflow-wrap:anywhere; }
+.receipt .confirmation-actions { flex-wrap:wrap; }
+.admin-metric strong { color:var(--primary-hover); overflow-wrap:anywhere; }
+.admin-metric { border-top:3px solid #8acdc6; }
+.admin-table tr:hover { background:#f4fbfa; }
+.admin-table th { background:#eaf5f4; color:#305761; }
+.admin-kicker { color:var(--primary-hover); }
+.admin-sidebar, .admin-page-stack, .admin-page-stack > *, .admin-header-content, .admin-form-grid, .admin-detail, .admin-table-wrap { min-width:0; }
+.admin-page-stack { grid-template-columns:minmax(0,1fr); }
+.admin-main, .ticket, .booking-card, .flight-card { overflow-wrap:anywhere; }
+.status-bars { display:grid; gap:16px; }
+.pending .admin-bar-track span { background:#cc8523; }
+.cancelled .admin-bar-track span { background:#af5163; }
+.booking-tabs, .footer-content nav { flex-wrap:wrap; }
+.admin-header-actions { flex-wrap:wrap; }
+@media(max-width:1100px){
+  .admin-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .admin-forecast-form { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:900px){
+  .admin-shell { grid-template-columns:minmax(0,1fr); }
+  .admin-sidebar nav { flex-wrap:wrap; gap:4px; }
+  .admin-sidebar nav button { padding:7px 10px; min-height:38px; font-size:.9rem; }
+  .admin-sidebar-label { display:none; }
+}
+@media(max-width:660px){
+  .ticket { flex-direction:column; }
+  .stub { border:0; border-top:2px dashed #fff9; border-radius:0 0 16px 16px; }
+  .admin-header-content { flex-wrap:wrap; gap:12px; }
+  .admin-header-actions { width:100%; justify-content:space-between; }
+  .admin-dashboard-grid, .admin-forecast-form, .admin-form-grid, .admin-filter-row, .admin-seat-grid, .analytics-metrics { grid-template-columns:minmax(0,1fr); }
+  .admin-sidebar { padding:12px; }
+  .admin-main .panel:not(.admin-table-wrap) { padding:16px; }
+  .admin-main .admin-metric { padding:12px; }
+  .admin-metric strong { font-size:1.5rem; }
+  .admin-seat-title { flex-wrap:wrap; }
+  .date-options { flex-wrap:nowrap; overflow-x:auto; padding:6px; }
+  .date-options > * { white-space:nowrap; }
+  .date-options > span:last-child { white-space:normal; }
+  .admin-table { min-width:0; display:block; }
+  .admin-table thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+  .admin-table tbody, .admin-table tr { display:block; }
+  .admin-table tr { padding:12px 16px; border-bottom:2px solid var(--border); }
+  .admin-table td { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; padding:7px 0; border:0; }
+  .admin-table td::before { content:attr(data-title); color:var(--muted); font-size:.82rem; }
+  .admin-table td small { margin:0; }
+  .admin-table td .admin-actions { gap:12px; }
+  .admin-seat-values { gap:6px; }
+  .admin-header-content .button, .date-options button { min-height:40px; }
+  .admin-bar-row { grid-template-columns:85px minmax(0,1fr) 32px; gap:8px; }
+  .pager { gap:10px; }
+}
+@media print {
+  .site-header, .site-footer, .steps, .receipt .actions, .toast, .skip-link { display:none!important; }
+  .receipt, .container { padding:0; margin:0; }
+  .ticket, .stub, .ticket .ticket-label { color:#10283f!important; background:white; border:1px solid #aac; }
+  .ticket { break-inside:avoid; }
+  .panel { box-shadow:none; }
+}
+.results-page { grid-template-columns:minmax(0,1fr); }
+.results-search, .results-search .search-card, .results-layout, .results-banner-copy { min-width:0; }
+.results-banner-copy, .flight-detail-intro, .destination-body { overflow-wrap:anywhere; }
+@media(max-width:660px) {
+  .date-options { flex-wrap:wrap; padding:0; gap:6px; }
+  .date-options > span:first-child { width:100%; }
+  .date-options button { padding:5px 9px; }
+  .admin-top { gap:10px; }
+  .admin-top .admin-demo-label { font-size:.76rem; padding:5px 8px; }
+  .admin-demo-note { margin:16px 0; padding:10px 12px; }
+  .admin-section-heading, .admin-intro { margin:12px 0; }
+}

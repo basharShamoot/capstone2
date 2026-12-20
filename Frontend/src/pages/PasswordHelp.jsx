@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { passwordVerifier } from '../data/demo';
+import { passwordError, passwordVerifier } from '../data/demo';
 import { AuthLayout } from '../components/CustomerLayout';
 import { Notice } from '../components/Trip';
 import PasswordField from '../components/PasswordField';
@@ -46,6 +46,7 @@ export function ResetPassword({ reset, token, next, onReset }) {
     if (busy) return;
     const fields = new FormData(event.currentTarget);
     const password = fields.get('password');
+    if (passwordError(password)) return setError(passwordError(password));
     if (password !== fields.get('confirm')) return setError('The passwords must match.');
     setBusy(true);
     setError('');
@@ -64,7 +65,7 @@ export function ResetPassword({ reset, token, next, onReset }) {
     <form className="stack" onSubmit={submit} aria-busy={busy}>
       <PasswordField label="New password" name="password" />
       <PasswordField label="Confirm new password" name="confirm" />
-      <p className="small muted">Use at least 8 characters.</p>
+      <p className="small muted">Use at least 8 characters, including uppercase, lowercase and a number.</p>
       {error && <p className="feedback error" role="alert">{error}</p>}
       <button className="button primary" disabled={busy}>{busy ? 'Saving…' : 'Save new password'}</button>
     </form>

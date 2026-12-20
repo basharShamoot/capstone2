@@ -1,8 +1,10 @@
+export { passwordError } from './schedule';
+import { airports, day, describe, reservedSeats, schedule } from './schedule';
 // The backend can replace this tab-local storage when the API is ready.
-const storageKey = 'smartflight.customer.v1';
+const storageKey = 'smartflight.shared.v2';
 const initialData = {
-  accounts: [], userId: null, bookings: [], draft: null, reset: null, interests: {},
-  search: { from: 'AMM', to: 'IST', date: '2027-01-15', passengers: 1 },
+  airports, flights: schedule(), events: [], accounts: [], userId: null, bookings: [], draft: null, reset: null, interests: {},
+  search: { from: 'AMM', to: 'IST', date: day(1), passengers: 1 },
 };
 
 export function loadDemo() {
@@ -17,12 +19,14 @@ export function saveDemo(data) {
   sessionStorage.setItem(storageKey, JSON.stringify(data));
 }
 
-export function availableFlights(flights, bookings) {
-  return flights.map(flight => {
-    const used = bookings.filter(b => b.flightId === flight.id && b.status === 'Confirmed')
-      .reduce((sum, b) => sum + b.people.length, 0);
-    return { ...flight, seats: Math.max(0, flight.seats - used) };
-  });
+export function availableFlights(flights, bookings, airports) {
+  return flights.map(f => ({
+    ...describe(f, airports), seats: Math.max(0, f.capacity - reservedSeats(bookings, f.id)),
+  }));
+}
+
+export function fareTotal(price, count) {
+  return Math.round(price * 100) * count / 100;
 }
 
 export function dateLabel(date) {

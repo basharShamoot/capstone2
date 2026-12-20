@@ -14,7 +14,8 @@ export default function Account({ user, accounts, onSave }) {
       setError('Another demo account already uses this email.');
       return;
     }
-    onSave({ ...user, email, name: fields.get('name').trim(), phone: fields.get('phone').trim() });
+    onSave({ ...user, email, firstName: fields.get('firstName').trim(), lastName: fields.get('lastName').trim(),
+          name: fields.get('firstName').trim() + ' ' + fields.get('lastName').trim(), phone: fields.get('phone').trim() });
     setError('');
     setMessage('Account details saved.');
   }
@@ -25,7 +26,7 @@ export default function Account({ user, accounts, onSave }) {
       <div className="section-heading"><h2>Personal information</h2><span className="small muted">Demo profile</span></div>
       <form onSubmit={save} className="stack" onChange={() => { setMessage(''); setError(''); }}>
         <div className="fields">
-          <label className="field">Full name<input name="name" required defaultValue={user.name} pattern=".*\S.*" maxLength={80} autoComplete="name" /></label>
+          <><label className="field">First name<input name="firstName" required pattern=".*\S.*" maxLength={50} autoComplete="given-name" defaultValue={user.firstName} /></label><label className="field">Last name<input name="lastName" required pattern=".*\S.*" maxLength={50} autoComplete="family-name" defaultValue={user.lastName} /></label></>
           <label className="field">Email address<input type="email" name="email" required defaultValue={user.email} autoComplete="email" /></label>
           <label className="field">Phone number (optional)<input type="tel" name="phone" pattern="\+?[0-9](?: *[0-9]){6,14}"
             title="Enter 7–15 digits, with optional spaces and a leading plus." defaultValue={user.phone} autoComplete="tel" /></label>

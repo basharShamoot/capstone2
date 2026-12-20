@@ -1,20 +1,16 @@
 import React, { useState } from 'react';
 import Icon from './Icon';
 
-const airports = [
-  { code: 'AMM', label: 'Amman (AMM)' },
-  { code: 'IST', label: 'Istanbul (IST)' },
-  { code: 'CAI', label: 'Cairo (CAI)' },
-  { code: 'DXB', label: 'Dubai (DXB)' },
-];
+import { dateLabel } from '../data/demo';
 
-const defaultSearch = { from: 'AMM', to: 'IST', date: '2027-01-15', passengers: 1 };
-
-export default function SearchForm({ onSearch, initialValues = defaultSearch }) {
+export default function SearchForm({ onSearch, airports, flights, initialValues }) {
   const [values, setValues] = useState(initialValues);
   const [error, setError] = useState('');
   const today = new Date();
   const minimumDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+  const dates = [...new Set(flights.filter(f => f.fromCode === values.from && f.toCode === values.to &&
+    f.seats >= Number(values.passengers)).map(f => f.date))].sort();
 
   // All four fields belong to one search. Update just the field that changed.
   function changeField(event) {
@@ -25,7 +21,7 @@ export default function SearchForm({ onSearch, initialValues = defaultSearch }) 
 
   function submitSearch(event) {
     event.preventDefault();
-    if (values.from === values.to) {
+    if (!values.from || !values.to || values.from === values.to) {
       setError('Choose different departure and arrival airports.');
       return;
     }
@@ -45,13 +41,13 @@ export default function SearchForm({ onSearch, initialValues = defaultSearch }) 
         <label className="field search-field">
           <Icon name="takeoff" /><span>From</span>
           <select name="from" value={values.from} onChange={changeField}>
-            {airports.map(airport => <option key={airport.code} value={airport.code}>{airport.label}</option>)}
+            {airports.map(airport => <option key={airport.code} value={airport.code}>{airport.city} ({airport.code})</option>)}
           </select>
         </label>
         <label className="field search-field">
           <Icon name="landing" /><span>To</span>
           <select name="to" value={values.to} onChange={changeField}>
-            {airports.map(airport => <option key={airport.code} value={airport.code}>{airport.label}</option>)}
+            {airports.map(airport => <option key={airport.code} value={airport.code}>{airport.city} ({airport.code})</option>)}
           </select>
         </label>
         <label className="field search-field">
@@ -67,7 +63,11 @@ export default function SearchForm({ onSearch, initialValues = defaultSearch }) 
         <button className="button primary search-submit" type="submit"><Icon name="search" />Search flights</button>
       </div>
       {error && <p className="form-error" role="alert">{error}</p>}
-      <p className="search-hint small muted">Sample flights · Amman to Istanbul on 15 Jan, Cairo on 18 Jan, or Dubai on 22 Jan 2027.</p>
+      <div className="date-options"><span className="small muted">Available dates</span>
+        {dates.map(date => <button key={date} type="button" aria-pressed={values.date === date}
+          onClick={() => { setValues({ ...values, date }); setError(''); }}>{dateLabel(date)}</button>)}
+        {!dates.length && <span role="status">Try another route or group size.</span>}
+      </div>
     </form>
   );
 }

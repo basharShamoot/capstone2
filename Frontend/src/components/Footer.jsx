@@ -10,6 +10,7 @@ export default function Footer() {
         </div>
         <nav aria-label="Footer navigation">
           <a href="#/home">Explore</a><a href="#/bookings">My bookings</a><a href="#/account">My account</a>
+          <a href="#/admin">Admin</a>
         </nav>
       </div>
     </footer>

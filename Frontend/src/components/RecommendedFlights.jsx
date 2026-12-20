@@ -8,7 +8,7 @@ export default function RecommendedFlights({ suggestions, personalized }) {
         <div>
           <h2 id="recommendations-title">{personalized ? 'A little more you.' : 'A good place to start.'}</h2>
           <p className="muted">{personalized
-            ? 'Suggestions shaped by your searches and bookings.'
+            ? 'Suggestions shaped by your searches, flight views and bookings.'
             : 'Explore available fares. Your suggestions will grow with your interests.'}</p>
         </div>
         <a className="text-link" href="#/for-you">View recommendations</a>

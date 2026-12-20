@@ -65,11 +65,11 @@ export default function FlightDetails({ flight, passengers, onBook }) {
               </div>
               <div className="journey-airport journey-arrival">
                 <span className="small muted">Arrival</span>
-                <strong className="journey-time">{flight.arrival}</strong>
+                <strong className="journey-time">{flight.arrival}{flight.arrivalDate && flight.arrivalDate !== flight.date && <small> · {dateLabel(flight.arrivalDate)}</small>}</strong>
                 <p><strong>{flight.toCode}</strong> · {flight.to}</p>
               </div>
             </div>
-            <p className="small muted local-time-note"><Icon name="calendar" />All departure and arrival times are local to each airport.</p>
+            <p className="small muted local-time-note"><Icon name="calendar" />Demo times use your device time zone.</p>
 
             <dl className="flight-facts">
               <div><dt>Cabin</dt><dd>Economy</dd></div>
